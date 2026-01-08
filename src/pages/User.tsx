@@ -1,47 +1,58 @@
-import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-
-interface UserDetail {
-  id: number;
-  name: string;
-  email: string;
-  phone: string;
-  website: string;
-}
 
 export default function User() {
   const { id } = useParams<{ id: string }>();
-  const [user, setUser] = useState<UserDetail | null>(null);
 
-  useEffect(() => {
-    fetch(`https://jsonplaceholder.typicode.com/users/${id}`)
-      .then(res => res.json())
-      .then(data => setUser(data));
-  }, [id]);
-
-  if (!user) return <div className="text-center p-10 dark:text-white">Carregando perfil...</div>;
+  // Simulação de dados visuais baseados no ID
+  // Usamos o serviço pravatar.cc para gerar avatares baseados no ID
+  const avatarUrl = `https://i.pravatar.cc/300?u=${id}`;
 
   return (
-    <div className="max-w-2xl mx-auto bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg dark:text-white">
-      <div className="flex items-center gap-4 mb-6">
-        <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-2xl text-white font-bold">
-          {user.name.charAt(0)}
-        </div>
-        <div>
-          <h1 className="text-3xl font-bold">{user.name}</h1>
-          <p className="text-slate-500 dark:text-slate-400">ID: #{user.id}</p>
+    <div className="flex flex-col items-center justify-center min-h-[60vh] animate-fade-in">
+      
+      <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl overflow-hidden max-w-md w-full border border-gray-100 dark:border-slate-700">
+        
+        {/* Topo do Card (Capa) */}
+        <div className="h-32 bg-gradient-to-r from-blue-500 to-purple-600"></div>
+        
+        {/* Conteúdo do Card */}
+        <div className="px-8 pb-8 relative">
+          
+          {/* Avatar (Sobreposto) */}
+          <div className="relative -mt-16 mb-4">
+            <img 
+              src={avatarUrl} 
+              alt="Avatar do Usuário" 
+              className="w-32 h-32 rounded-full border-4 border-white dark:border-slate-800 shadow-md object-cover"
+            />
+            <span className="absolute bottom-2 right-2 bg-green-500 w-5 h-5 rounded-full border-2 border-white dark:border-slate-800" title="Online"></span>
+          </div>
+
+          <div className="text-center sm:text-left">
+            <h2 className="text-2xl font-bold text-gray-800 dark:text-white">
+              Usuário Visitante
+            </h2>
+            <p className="text-blue-600 dark:text-blue-400 font-mono text-sm mb-4">
+              ID de Acesso: #{id}
+            </p>
+            
+            <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-6">
+              Este é um perfil gerado dinamicamente através de <strong>Parâmetros de URL</strong> do React Router. 
+              Ao mudar o número na URL, a foto muda automaticamente.
+            </p>
+
+            <div className="flex gap-3">
+              <Link 
+                to="/" 
+                className="flex-1 bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-gray-200 py-2 rounded-lg font-medium hover:bg-gray-200 dark:hover:bg-slate-600 transition-colors text-center"
+              >
+                ← Voltar para Home
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="space-y-3 border-t border-gray-100 dark:border-gray-700 pt-6">
-        <p><strong>Email:</strong> {user.email}</p>
-        <p><strong>Telefone:</strong> {user.phone}</p>
-        <p><strong>Site:</strong> {user.website}</p>
-      </div>
-
-      <Link to="/users" className="mt-8 inline-block text-blue-500 hover:underline">
-        ← Voltar para a lista
-      </Link>
     </div>
   );
 }
