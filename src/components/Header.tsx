@@ -12,6 +12,7 @@ export default function Header() {
           <Link to="/" className="hover:text-blue-300 transition-colors">Home</Link>
           <Link to="/about" className="hover:text-blue-300 transition-colors">Sobre</Link>
           <Link to="/contact" className="hover:text-blue-300 transition-colors">Contato</Link>
+          <Link to="/user/99" className="hover:text-blue-300 transition-colors">Perfil</Link>
         </nav>
       </div>
     </header>
