@@ -1,73 +1,85 @@
-# React + TypeScript + Vite
+<img src="img/image.png" alt="Imagem do Projeto" width="400">
+<img src="img/image2.png" alt="Imagem do Projeto" width="400">
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# 🧭 RouterLab - SPA Navigation Showcase
 
-Currently, two official plugins are available:
+<div align="center">
+  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Vite-B73BFE?style=for-the-badge&logo=vite&logoColor=FFD62E" alt="Vite" />
+</div>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+<br />
 
-## React Compiler
+Este projeto é uma demonstração prática de conceitos fundamentais de **Single Page Applications (SPA)** utilizando o ecossistema moderno do React. O foco é apresentar uma navegação fluida, rotas dinâmicas e layouts compartilhados, tudo envelopado em uma interface elegante com suporte a **Dark Mode**.
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+---
 
-## Expanding the ESLint configuration
+## 🎨 Destaques de Design & UX
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+O projeto foi desenhado para ser não apenas funcional, mas visualmente agradável e responsivo:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 1. Interface Adaptativa (Dark Mode)
+**Sistema de Temas:** Implementação robusta de troca de temas (Claro/Escuro) utilizando a Context API do React e as classes utilitárias `dark:` do Tailwind CSS. O estado do tema é persistido para garantir a preferência do usuário.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 2. Layout Inteligente
+**Master Page Pattern:** Utilização do componente `<Outlet />` do React Router para manter o Header e Footer fixos enquanto apenas o conteúdo principal é alterado, garantindo performance e consistência visual.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### 3. Feedback Visual
+**Transições Suaves:** Efeitos de `fade-in` e transições de cores em todos os elementos interativos para suavizar a navegação.
+**Estados Ativos:** Indicação visual clara no menu de navegação para mostrar em qual rota o usuário se encontra.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🛠️ Tecnologias Utilizadas
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+O projeto foi construído com uma stack moderna focada em performance e tipagem estática:
+
+- **React.js (via Vite):** Para construção da interface com alta performance e Fast Refresh.
+- **TypeScript:** Para garantir segurança de tipos e melhor experiência de desenvolvimento.
+- **React Router DOM (v6):** Gerenciamento de rotas, navegação programática e leitura de parâmetros de URL.
+- **Tailwind CSS:** Estilização utilitária para design responsivo e implementação rápida de Dark Mode.
+- **Context API:** Gerenciamento global do estado do tema.
+
+---
+
+## 🚀 Como Executar
+
+Siga os passos abaixo para rodar o projeto em sua máquina local:
+
+1. **Clone o repositório e entre na pasta:**
+   ```bash
+   git clone [https://github.com/Alicia-Alexia/multi_page_site](https://github.com/Alicia-Alexia/multi_page_site)
+   cd router-lab
+2. **Clone o repositório e entre na pasta:**
+    ```bash
+    npm install
+3. **Clone o repositório e entre na pasta:**
+    ```bash
+    npm run dev
+4. **Acesse no navegador:**
+  http://localhost:5173
+
+  ## 🧩 Funcionalidades Lógicas
+
+
+- **Roteamento Declarativo:** Configuração de rotas para páginas Home, Sobre e Contato.
+- **Rotas Dinâmicas (/user/:id):** aptura de parâmetros da URL para renderizar perfis de usuários distintos (Ex: /user/10, /user/55).
+- **Tratamento de Erros (404):**
+Página de "Não Encontrado" personalizada para rotas inexistentes.
+- **Lazy Loading:**
+Otimização de bundle utilizando React.lazy e Suspense para carregar páginas sob demanda.
+
+## 📂 Estrutura de Arquivos
+/ 
+  
+    src/
+      ├── components/ # Componentes reutilizáveis (Header, Footer, Layout)
+      ├── contexts/   # Gerenciamento de estado global (ThemeContext)
+      ├── pages/      # Componentes de página (Home, About, Contact, User)
+      ├── App.tsx     # Configuração principal de Rotas
+      └── main.tsx    # Ponto de entrada da aplicação
+---
+
+<div align="center"> Desenvolvido com 💙 para fins de estudo e portfólio. </div>
